@@ -1,6 +1,83 @@
-# Getting Started with Create React App
+# Hairscope Lab Entry System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+An authentication-gated learning lab UI for selecting technology labs. Users log in with a password, see a session countdown, and browse a grid of technology cards. Built with React (CRA) and lucide-react icons.
+
+### Author
+- **Manjeet** — <manjeet13804@gmail.com>
+
+### What I built
+- **Login flow** with password validation and show/hide toggle
+- **Animated login** transition and decorative UI elements
+- **Session timer** with auto-expiry/logout and messaging
+- **Lab dashboard** listing technologies as cards with categories
+- **Responsive UI** with focus rings and accessible labels
+
+### Tech stack used
+- **React** `^19.1.1` (Create React App)
+- **React DOM** `^19.1.1`
+- **react-scripts** `5.0.1`
+- **lucide-react** `^0.542.0` for icons
+- Testing: **@testing-library/react**, **@testing-library/jest-dom**, **@testing-library/user-event**, **@testing-library/dom**
+- Modern React hooks: `useState`, `useEffect`, `useMemo`, `useCallback`
+
+### Project structure
+```
+lab_entry_system/
+  public/
+  src/
+    App.js
+    index.css
+  package.json
+  README.md
+```
+
+Key file: `src/App.js` defines the login screen, session logic, and lab grid.
+
+### Configuration
+Edit `CONFIG` in `src/App.js`:
+- `password`: default `zicops123`
+- `sessionDurationMinutes`: default `10`
+- `animationDuration`: default `2000` ms
+
+Security note: The password is currently hardcoded for demo/internal use. For production, move auth to a backend and never store secrets in client code.
+
+### Run locally
+Prerequisites: Node.js 18+ and npm.
+
+1) Install dependencies
+```bash
+npm install
+```
+2) Start the dev server
+```bash
+npm start
+```
+3) Open the app at http://localhost:3000
+
+### How to use
+1) On the login screen, enter the password (default: `zicops123`).
+2) Click "Access Lab". An animation plays; you are redirected to the dashboard.
+3) The session timer (top-right) counts down from the configured minutes.
+4) Browse technology cards and click one to start a lab (currently logs to console).
+5) Click "Exit Lab" to log out or wait for the session to expire.
+
+### Assumptions
+- Demo-only authentication: password is client-side for demonstration.
+- No backend/API calls; technology card clicks log to console.
+- UI classes rely on standard CSS provided by CRA plus inline utility-like class names in JSX for structure and semantics.
+- Screenshots are stored in `public/screenshots/` for easy static serving by CRA.
+
+### Screenshots / GIFs
+Place your images under `public/screenshots/` so they render on GitHub and are served by CRA, then adjust names below if different.
+
+![Login (visible)](public/screenshots/login-visible.png)
+
+![Login (hidden)](public/screenshots/login-hidden.png)
+
+![Dashboard](public/screenshots/dashboard.png)
+
+### Available npm scripts
+The following CRA scripts remain available for development and deployment.
 
 ## Available Scripts
 
@@ -13,7 +90,10 @@ Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
 The page will reload when you make changes.\
 You may also see any lint errors in the console.
-
+### screenshots
+![alt text](image-1.png)
+![alt text](image-2.png)
+![alt text](image-3.png)
 ### `npm test`
 
 Launches the test runner in the interactive watch mode.\
@@ -52,19 +132,3 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/c
 ### Analyzing the Bundle Size
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
